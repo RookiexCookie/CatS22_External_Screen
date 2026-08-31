@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,137 +13,183 @@
         android:background="@android:color/transparent"
         app:elevation="0dp">
 
-        <com.google.android.material.appbar.MaterialToolbar
+        <androidx.appcompat.widget.Toolbar
             android:id="@+id/topAppBar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="Flip Face"
-            app:titleCentered="true"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/appTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flip Face"
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                android:textStyle="bold"
+                android:layout_gravity="start|center_vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonSettings"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end|center_vertical"
+                android:contentDescription="Settings"
+                android:focusable="true"
+                android:nextFocusDown="@+id/buttonCustomize"
+                app:backgroundTint="@color/m3_btn_bg_selector"
+                app:icon="@drawable/ic_gear"
+                app:iconSize="22dp"
+                app:iconTint="@color/m3_btn_text_selector"
+                app:cornerRadius="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#3A3842" />
+
+        </androidx.appcompat.widget.Toolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.core.widget.NestedScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
+        <!-- Maximized Live 1:1 External Screen Preview (220x220dp, Non-Clickable Display) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPreview"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:clickable="false"
+            android:focusable="false"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="6dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="#3A3842"
+            app:cardBackgroundColor="#000000"
+            android:layout_marginBottom="14dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="External Screen Controller"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginBottom="32dp"
-                android:layout_gravity="center" />
-
-            <!-- Status Card -->
-            <com.google.android.material.card.MaterialCardView
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="8dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant">
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/imagePreviewBg"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/moto_razr_v3_wallpaper_by_willcomb_d12rdmr_fullview" />
+
+                <View
+                    android:id="@+id/overlayPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#66000000" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:gravity="center"
+                    android:padding="12dp">
 
-                    <TextView
+                    <TextClock
+                        android:id="@+id/previewClock"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Service Status"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="16dp" />
+                        android:gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:shadowColor="#FF000000"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="4" />
 
                     <TextView
-                        android:id="@+id/textViewProgress"
+                        android:id="@+id/previewCenter"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Initializing…"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="12dp" />
-
-                    <ProgressBar
-                        android:id="@+id/progressBar"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:indeterminate="false"
-                        android:max="3"
-                        android:progress="0"
-                        android:progressTint="?attr/colorPrimary" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Actions Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="8dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="24dp">
+                        android:gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
+                        android:shadowColor="#FF000000"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="4"
+                        android:visibility="gone" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/previewSub"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Controls"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="20dp" />
+                        android:gravity="center"
+                        android:text=""
+                        android:textColor="#DDDDDD"
+                        android:textSize="14sp"
+                        android:shadowColor="#FF000000"
+                        android:shadowDx="1"
+                        android:shadowDy="1"
+                        android:shadowRadius="4"
+                        android:layout_marginTop="4dp"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:scrollHorizontally="true"
+                        android:visibility="gone" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/buttonSetting"
-                        android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:text="Open Settings"
-                        android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:focusable="true"
-                        android:nextFocusDown="@+id/buttonNotify"
-                        app:cornerRadius="20dp"
-                        android:layout_marginBottom="12dp"
-                        app:icon="@android:drawable/ic_menu_preferences"
-                        app:iconGravity="textStart"
-                        app:iconPadding="12dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/buttonNotify"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:text="Notification Access"
-                        android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:focusable="true"
-                        android:nextFocusUp="@+id/buttonSetting"
-                        app:cornerRadius="20dp"
-                        app:icon="@android:drawable/ic_dialog_info"
-                        app:iconGravity="textStart"
-                        app:iconPadding="12dp" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Primary Action -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCustomize"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:minWidth="170dp"
+            android:text="Customize"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+            android:focusable="true"
+            android:nextFocusUp="@+id/buttonSettings"
+            android:nextFocusDown="@+id/buttonPermissionPrompt"
+            app:backgroundTint="@color/m3_btn_bg_selector"
+            android:textColor="@color/m3_btn_text_selector"
+            app:icon="@drawable/ic_palette"
+            app:iconTint="@color/m3_btn_text_selector"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:cornerRadius="24dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#3A3842" />
+
+        <!-- Notification Permission Notice (Only visible when missing) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonPermissionPrompt"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Enable Notifications"
+            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+            android:focusable="true"
+            android:nextFocusUp="@+id/buttonCustomize"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            app:cornerRadius="20dp"
+            app:icon="@android:drawable/ic_dialog_info"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp" />
+
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

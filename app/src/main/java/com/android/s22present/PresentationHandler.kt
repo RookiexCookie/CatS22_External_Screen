@@ -18,6 +18,7 @@ import android.widget.TextClock
 import android.widget.TextView
 import androidx.palette.graphics.Palette
 import java.io.File
+import kotlin.random.Random
 
 class PresentationHandler(context: Context, display: Display?) : Presentation(context, display) {
 
@@ -32,7 +33,6 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Window flags intentionally removed to allow the display to sleep
         setContentView(R.layout.presentation)
 
         textClock = findViewById(R.id.textClock)
@@ -54,39 +54,77 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
 
     override fun onStart() {
         super.onStart()
-        // Restart GIF animation when screen turns on
+        // Rotate random wallpaper on wake if shuffle is enabled
+        if (Globals.wallpaperShuffleEnabled) {
+            rotateShuffleWallpaper()
+        }
         gifDrawable?.start()
     }
 
     override fun onStop() {
         super.onStop()
         handler.removeCallbacks(stopGifRunnable)
+        gifDrawable?.stop()
+        if (Globals.onStateChanged != null) {
+            Globals.onStateChanged = null
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        handler.removeCallbacks(stopGifRunnable)
+        gifDrawable?.stop()
+        if (Globals.onStateChanged != null) {
+            Globals.onStateChanged = null
+        }
+    }
+
+    private fun rotateShuffleWallpaper() {
+        try {
+            val wallpapersDir = File(context.filesDir, "wallpapers")
+            if (wallpapersDir.exists() && wallpapersDir.isDirectory) {
+                val files = wallpapersDir.listFiles { f ->
+                    val ext = f.extension.lowercase()
+                    ext == "gif" || ext == "png" || ext == "jpg" || ext == "jpeg" || ext == "webp"
+                }
+                if (!files.isNullOrEmpty()) {
+                    val randomFile = files[Random.nextInt(files.size)]
+                    Globals.customGifPath = randomFile.absolutePath
+                    val sharedPrefs = context.getSharedPreferences("s22present_prefs", Context.MODE_PRIVATE)
+                    sharedPrefs.edit().putString("custom_gif_path", randomFile.absolutePath).apply()
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("S22PresHandler", "Error rotating wallpaper", e)
+        }
     }
 
     private fun updateUI() {
+        applySelectedFont()
         if (Globals.musicPlaying) {
             // Walkman Mode
             textClock.visibility = View.GONE
             textCenter.visibility = View.VISIBLE
             
-            // Apply infinite scrolling toggle
-            val repeatLimit = if (Globals.marqueeInfinite) -1 else 1
+            val repeatLimit = if (Globals.musicMarqueeInfinite) -1 else 1
             textCenter.marqueeRepeatLimit = repeatLimit
             textSub.marqueeRepeatLimit = repeatLimit
             
-            // Enable marquee
             textCenter.isSelected = true
             textSub.isSelected = true
             
             textCenter.text = Globals.musicTitle.ifEmpty { "Playing Music" }
             textSub.text = Globals.musicArtist
-            textSub.visibility = if (Globals.musicArtist.isNotEmpty()) View.VISIBLE else View.GONE
+            textSub.visibility = if (Globals.musicShowArtist && Globals.musicArtist.isNotEmpty()) View.VISIBLE else View.GONE
 
-            if (Globals.musicArtwork != null) {
+            if (Globals.musicShowAlbumArt && Globals.musicArtwork != null) {
                 imageViewBackground.setImageBitmap(Globals.musicArtwork)
                 gifDrawable?.stop()
-                
-                // Dynamic Palette
+            } else {
+                loadDefaultBackground()
+            }
+
+            if (Globals.musicPaletteColors && Globals.musicArtwork != null) {
                 Palette.from(Globals.musicArtwork!!).generate { palette ->
                     if (palette != null) {
                         val primaryTextColor = palette.getLightVibrantColor(Color.WHITE)
@@ -97,24 +135,27 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
                     }
                 }
             } else {
-                loadDefaultBackground()
                 textCenter.setTextColor(Color.WHITE)
                 textSub.setTextColor(Color.LTGRAY)
             }
         } else {
-            // Normal Mode
+            // Normal Clock Mode
             textClock.visibility = View.VISIBLE
             textCenter.visibility = View.GONE
             
-            // Disable marquee to allow screen sleep
             textCenter.isSelected = false
             textSub.isSelected = false
             
             if (Globals.showNotifications && Globals.currentNotification.isNotEmpty()) {
                 textSub.text = Globals.currentNotification
                 textSub.visibility = View.VISIBLE
+                
+                val repeatLimit = if (Globals.alertMarqueeInfinite) -1 else 1
+                textSub.marqueeRepeatLimit = repeatLimit
+                textSub.isSelected = true
             } else {
                 textSub.visibility = View.GONE
+                textSub.isSelected = false
             }
 
             loadDefaultBackground()
@@ -130,10 +171,9 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
                 try {
                     val source = ImageDecoder.createSource(gifFile)
                     val drawable = ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
-                        // Optimize GIF RAM Usage by downsampling to screen resolution (max 320px)
-                        val maxDim = 320
+                        val maxDim = Globals.downsampleMaxDim
                         val size = info.size
-                        if (size.width > maxDim || size.height > maxDim) {
+                        if (maxDim > 0 && (size.width > maxDim || size.height > maxDim)) {
                             val scale = java.lang.Math.min(maxDim.toFloat() / size.width, maxDim.toFloat() / size.height)
                             val newWidth = (size.width * scale).toInt()
                             val newHeight = (size.height * scale).toInt()
@@ -159,20 +199,29 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
     }
 
     private fun applySelectedFont() {
-        val vt323font = context.resources.getFont(R.font.vt323)
-
         val selectedFont = when (Globals.font) {
-            "1" -> vt323font
+            "1" -> try { context.resources.getFont(R.font.vt323) } catch (e: Exception) { Typeface.DEFAULT }
+            "2" -> try { context.resources.getFont(R.font.press_start_2p) } catch (e: Exception) { Typeface.DEFAULT }
+            "3" -> try { context.resources.getFont(R.font.silkscreen) } catch (e: Exception) { Typeface.DEFAULT }
+            "4" -> try { context.resources.getFont(R.font.pixelify_sans) } catch (e: Exception) { Typeface.DEFAULT }
+            "5" -> try { context.resources.getFont(R.font.dseg7) } catch (e: Exception) { Typeface.DEFAULT }
+            "6" -> try { context.resources.getFont(R.font.dotgothic16) } catch (e: Exception) { Typeface.DEFAULT }
+            "7" -> try { context.resources.getFont(R.font.sharetechmono) } catch (e: Exception) { Typeface.DEFAULT }
             else -> Typeface.DEFAULT
         }
+
+        val sharedPrefs = context.getSharedPreferences("s22present_prefs", Context.MODE_PRIVATE)
+        val is24h = sharedPrefs.getBoolean("is_24h", false)
+        textClock.format12Hour = if (is24h) "HH:mm" else "h:mm a"
+        textClock.format24Hour = if (is24h) "HH:mm" else "h:mm a"
 
         textClock.typeface = selectedFont
         textCenter.typeface = selectedFont
         textSub.typeface = selectedFont
         
-        // Convert dp to px for the margin offset
         val displayMetrics = context.resources.displayMetrics
-        val spacingPx = (Globals.lineSpacing * displayMetrics.density).toInt()
+        val density = displayMetrics.density
+        val spacingPx = (Globals.lineSpacing * density).toInt()
         
         val layoutParams = textSub.layoutParams as LinearLayout.LayoutParams
         layoutParams.setMargins(layoutParams.leftMargin, spacingPx, layoutParams.rightMargin, layoutParams.bottomMargin)
@@ -181,5 +230,14 @@ class PresentationHandler(context: Context, display: Display?) : Presentation(co
         textClock.textSize = 22f * Globals.titleFontScale
         textCenter.textSize = 22f * Globals.titleFontScale
         textSub.textSize = 14f * Globals.subFontScale
+
+        textClock.translationX = Globals.mainOffsetX * density
+        textClock.translationY = Globals.mainOffsetY * density
+
+        textCenter.translationX = Globals.mainOffsetX * density
+        textCenter.translationY = Globals.mainOffsetY * density
+
+        textSub.translationX = Globals.subOffsetX * density
+        textSub.translationY = Globals.subOffsetY * density
     }
 }

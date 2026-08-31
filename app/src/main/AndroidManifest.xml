@@ -5,11 +5,11 @@
         android:name="android.hardware.telephony"
         android:required="false" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <uses-permission android:name = "android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <application
         android:allowBackup="true"
-        android:process="S22Present.App"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_launcher_cat"
@@ -28,10 +28,18 @@
         </activity>
         <activity
             android:name=".SettingsActivity"
-            android:exported="true">
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".AppSettingsActivity"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".AppFilterActivity"
+            android:exported="false">
         </activity>
         <service android:name=".ListenerService"
-            android:process="S22Present.App"/>
+            android:exported="false"/>
         <service android:name=".NotificationService"
             android:exported="false"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
