@@ -2,6 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="grey">#6a6a6a</color>
-    <color name="retroamber">#80c3ff</color>
+    <color name="grey">#6A6A6A</color>
+    <color name="retroamber">#80C3FF</color>
+    <color name="accent_primary">#F2F2F7</color>
+    <color name="accent_ice">#B8C4FF</color>
+    <color name="accent_lavender">#D0BCFF</color>
+    <color name="surface_oled">#08080C</color>
+    <color name="surface_card">#13131A</color>
+    <color name="stroke_subtle">#262633</color>
 </resources>

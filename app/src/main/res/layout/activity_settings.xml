@@ -1,1022 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainSettings"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="#08080C"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Top Header -->
+    <LinearLayout
+        android:id="@+id/headerCarousel"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
-        app:elevation="0dp">
+        android:layout_height="?attr/actionBarSize"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbarSettings"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:navigationIcon="@drawable/ic_arrow_back"
-            app:title="Customize"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCarouselBack"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:contentDescription="Back"
+            android:focusable="true"
+            app:icon="@drawable/ic_arrow_back"
+            app:iconTint="#F2F2F7" />
 
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/textCategoryTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="14dp"
-            android:paddingBottom="24dp">
-
-            <!-- Top Segmented Switcher (Clock / Music / Alerts) -->
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/toggleGroupModes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:singleSelection="true"
-                app:selectionRequired="true"
-                app:checkedButton="@+id/buttonTabClock">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonTabClock"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="Clock"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:textStyle="bold"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_segmented_btn_bg"
-                    android:textColor="@color/m3_segmented_btn_text"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonTabMusic"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="Music"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:textStyle="bold"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_segmented_btn_bg"
-                    android:textColor="@color/m3_segmented_btn_text"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonTabAlerts"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="Alerts"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:textStyle="bold"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_segmented_btn_bg"
-                    android:textColor="@color/m3_segmented_btn_text"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector" />
-
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-            <!-- ================= CLOCK CONTAINER ================= -->
-            <LinearLayout
-                android:id="@+id/containerClock"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardClockGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cardBackgroundColor="?attr/colorSurface">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <!-- Row 1: Clock Style Picker Tile -->
-                        <LinearLayout
-                            android:id="@+id/tileClockStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp"
-                            android:focusable="true"
-                            android:clickable="true"
-                            android:background="?android:attr/selectableItemBackground">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Clock Style"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/textClockStyleValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Digital >"
-                                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                                android:textColor="#D0BCFF" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 2: Font Style Picker Tile -->
-                        <LinearLayout
-                            android:id="@+id/tileFont"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp"
-                            android:focusable="true"
-                            android:clickable="true"
-                            android:background="?android:attr/selectableItemBackground">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Font"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/textFontValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Default >"
-                                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                                android:textColor="#D0BCFF" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 3: Background Media & Shuffle -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="Background"
-                                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                        android:textStyle="bold" />
-
-                                    <TextView
-                                        android:id="@+id/textGifStatus"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="Default Wallpaper"
-                                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                        android:textColor="?android:attr/textColorSecondary"
-                                        android:maxLines="1"
-                                        android:ellipsize="end" />
-
-                                </LinearLayout>
-
-                                <com.google.android.material.button.MaterialButton
-                                    android:id="@+id/buttonPickGif"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="40dp"
-                                    android:text="Change"
-                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                                    android:focusable="true"
-                                    app:backgroundTint="@color/m3_btn_bg_selector"
-                                    android:textColor="@color/m3_btn_text_selector"
-                                    app:strokeWidth="1dp"
-                                    app:strokeColor="@color/m3_card_stroke_selector"
-                                    app:cornerRadius="12dp"
-                                    android:layout_marginEnd="6dp" />
-
-                                <com.google.android.material.button.MaterialButton
-                                    android:id="@+id/buttonClearGif"
-                                    style="@style/Widget.Material3.Button.IconButton"
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
-                                    android:focusable="true"
-                                    android:visibility="gone"
-                                    app:icon="@android:drawable/ic_menu_close_clear_cancel"
-                                    app:iconTint="?android:attr/textColorSecondary" />
-
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical"
-                                android:layout_marginTop="8dp">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:text="Rotate On Wake (Shuffle)"
-                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
-
-                                <com.google.android.material.materialswitch.MaterialSwitch
-                                    android:id="@+id/switchWallpaperShuffle"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:focusable="true" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 4: 24-Hour Clock -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="24-Hour Clock"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switch24h"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 5: Auto Scroll -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Auto Scroll"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchMarquee"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 6: Text Size (Master Scale) -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingTop="12dp"
-                            android:paddingBottom="10dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Text Size"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderTitleScale"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="0.5"
-                                android:valueTo="2.5"
-                                android:stepSize="0.1"
-                                android:value="1.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating"
-                                android:layout_marginTop="2dp" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 7: Advanced Layout (Collapsible Header) -->
-                        <LinearLayout
-                            android:id="@+id/headerAdvancedLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp"
-                            android:focusable="true"
-                            android:clickable="true"
-                            android:background="?android:attr/selectableItemBackground">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Advanced Layout"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/iconAdvancedChevron"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="▾"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textColor="?android:attr/textColorSecondary" />
-
-                        </LinearLayout>
-
-                        <!-- Expandable Advanced Layout Section -->
-                        <LinearLayout
-                            android:id="@+id/containerAdvancedLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:visibility="gone"
-                            android:paddingHorizontal="16dp"
-                            android:paddingBottom="14dp">
-
-                            <!-- Image Downsampling Tile -->
-                            <LinearLayout
-                                android:id="@+id/tileDownsampling"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical"
-                                android:paddingVertical="8dp"
-                                android:focusable="true"
-                                android:clickable="true"
-                                android:background="?android:attr/selectableItemBackground">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:text="Image Quality"
-                                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                                    android:textColor="?android:attr/textColorSecondary" />
-
-                                <TextView
-                                    android:id="@+id/textDownsamplingValue"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="High (320px) >"
-                                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                                    android:textColor="#D0BCFF" />
-
-                            </LinearLayout>
-
-                            <com.google.android.material.divider.MaterialDivider
-                                android:layout_width="match_parent"
-                                android:layout_height="1dp"
-                                app:dividerColor="#1FFFFFFF"
-                                android:layout_marginVertical="6dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Subtitle Size"
-                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="4dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderSubScale"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="0.5"
-                                android:valueTo="2.5"
-                                android:stepSize="0.1"
-                                android:value="1.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Line Spacing"
-                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="6dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderSpacing"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="-10.0"
-                                android:valueTo="20.0"
-                                android:stepSize="1.0"
-                                android:value="4.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                            <!-- Clock Position Group -->
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Clock Position"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-                                android:textStyle="bold"
-                                android:layout_marginTop="12dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Horizontal (X)"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="4dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderMainOffsetX"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="-60.0"
-                                android:valueTo="60.0"
-                                android:stepSize="2.0"
-                                android:value="0.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Vertical (Y)"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="4dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderMainOffsetY"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="-60.0"
-                                android:valueTo="60.0"
-                                android:stepSize="2.0"
-                                android:value="0.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                            <!-- Subtitle Position Group -->
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Subtitle Position"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
-                                android:textStyle="bold"
-                                android:layout_marginTop="12dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Horizontal (X)"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="4dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderSubOffsetX"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="-60.0"
-                                android:valueTo="60.0"
-                                android:stepSize="2.0"
-                                android:value="0.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Vertical (Y)"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary"
-                                android:layout_marginTop="4dp" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderSubOffsetY"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="-60.0"
-                                android:valueTo="60.0"
-                                android:stepSize="2.0"
-                                android:value="0.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Footer: Simple Reset Action -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonReset"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="Reset"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_btn_bg_selector"
-                    android:textColor="@color/m3_btn_text_selector"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cornerRadius="16dp" />
-
-            </LinearLayout>
-
-            <!-- ================= MUSIC CONTAINER ================= -->
-            <LinearLayout
-                android:id="@+id/containerMusic"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardMusicGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cardBackgroundColor="?attr/colorSurface">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <!-- Row 1: Album Art -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Album Art"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchMusicAlbumArt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 2: Dynamic Colors -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Dynamic Colors"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchMusicPalette"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 3: Artist Name -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Artist Name"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchMusicShowArtist"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 4: Auto Scroll -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Auto Scroll"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchMusicMarquee"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Footer: Simple Reset Action -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonMusicReset"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="Reset"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_btn_bg_selector"
-                    android:textColor="@color/m3_btn_text_selector"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cornerRadius="16dp" />
-
-            </LinearLayout>
-
-            <!-- ================= ALERTS CONTAINER ================= -->
-            <LinearLayout
-                android:id="@+id/containerAlerts"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardAlertsGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cardBackgroundColor="?attr/colorSurface">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <!-- Row 1: Notifications -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Notifications"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchAlertsEnabled"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 2: Hide Persistent -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Hide Persistent"
-                                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Ignore downloads, step counters"
-                                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                    android:textColor="?android:attr/textColorSecondary" />
-
-                            </LinearLayout>
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchAlertsIgnoreOngoing"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 3: Display Time -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingTop="12dp"
-                            android:paddingBottom="10dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Display Time"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.slider.Slider
-                                android:id="@+id/sliderAlertTimeout"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:valueFrom="5.0"
-                                android:valueTo="60.0"
-                                android:stepSize="5.0"
-                                android:value="10.0"
-                                android:focusable="true"
-                                app:tickVisible="false"
-                                app:labelBehavior="floating"
-                                android:layout_marginTop="2dp" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 4: Auto Scroll -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="14dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Auto Scroll"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.materialswitch.MaterialSwitch
-                                android:id="@+id/switchAlertsMarquee"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:focusable="true"
-                                android:checked="true" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.divider.MaterialDivider
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            app:dividerColor="#1FFFFFFF"
-                            app:dividerInsetStart="16dp"
-                            app:dividerInsetEnd="16dp" />
-
-                        <!-- Row 5: App Rules Shortcut -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="16dp"
-                            android:paddingTop="12dp"
-                            android:paddingBottom="16dp">
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/buttonManageApps"
-                                android:layout_width="match_parent"
-                                android:layout_height="48dp"
-                                android:text="App Rules"
-                                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                                android:focusable="true"
-                                app:backgroundTint="@color/m3_btn_bg_selector"
-                                android:textColor="@color/m3_btn_text_selector"
-                                app:strokeWidth="1dp"
-                                app:strokeColor="@color/m3_card_stroke_selector"
-                                app:cornerRadius="14dp" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Footer: Simple Reset Action -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/buttonAlertsReset"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="Reset"
-                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:focusable="true"
-                    app:backgroundTint="@color/m3_btn_bg_selector"
-                    android:textColor="@color/m3_btn_text_selector"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/m3_card_stroke_selector"
-                    app:cornerRadius="16dp" />
-
-            </LinearLayout>
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="Images &amp; GIFs"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textColor="#F2F2F7"
+            android:textStyle="bold" />
+
+        <!-- Vertical Y-axis position indicator dots (3 rows) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/dotCat0"
+                android:layout_width="5dp"
+                android:layout_height="14dp"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/dot_indicator"
+                android:backgroundTint="#FFFFFF" />
+
+            <View
+                android:id="@+id/dotCat1"
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/dot_indicator"
+                android:backgroundTint="#3A3A4A" />
+
+            <View
+                android:id="@+id/dotCat2"
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/dot_indicator"
+                android:backgroundTint="#3A3A4A" />
 
         </LinearLayout>
 
-    </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <!-- Real-Time Vertical ViewPager2 (3 lightweight pages) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/verticalCategoryPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/bottomCategoryBar"
+        app:layout_constraintTop_toBottomOf="@+id/headerCarousel" />
+
+    <!-- Bottom Refined Category Pill Dock -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottomCategoryBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="14dp"
+        app:cardBackgroundColor="#13131A"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:strokeColor="#262633"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/pillCategoryMedia"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_selected"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Media"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pillCategoryMochi"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Mochi"
+                android:textColor="#8E8E9E"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pillCategorySettings"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="More"
+                android:textColor="#8E8E9E"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

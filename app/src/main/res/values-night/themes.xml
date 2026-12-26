@@ -1,7 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.S22Present" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Match Day theme so system Dark Mode never strips custom Obsidian colors -->
+    <style name="Base.Theme.S22Present" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#F2F2F7</item>
+        <item name="colorPrimaryContainer">#262636</item>
+        <item name="colorOnPrimary">#0B0B10</item>
+        <item name="colorOnPrimaryContainer">#F2F2F7</item>
+        <item name="colorSecondary">#B8C4FF</item>
+        <item name="colorSurface">#13131A</item>
+        <item name="colorSurfaceVariant">#262633</item>
+        <item name="colorOnSurface">#F2F2F7</item>
+        <item name="android:windowBackground">#08080C</item>
+        <item name="android:statusBarColor">#08080C</item>
+        <item name="android:navigationBarColor">#08080C</item>
     </style>
 </resources>

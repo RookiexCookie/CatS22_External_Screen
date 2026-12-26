@@ -15,15 +15,18 @@ android {
         minSdk = 30
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        resourceConfigurations += listOf("en")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -38,8 +41,26 @@ android {
         jvmTarget = "1.8"
     }
     buildFeatures{
-        viewBinding = true
+        viewBinding = false
     }
+
+    sourceSets {
+        getByName("main") {
+            assets.srcDir(layout.buildDirectory.dir("generated/mochiAssets"))
+        }
+    }
+}
+
+val copyMochiGifs by tasks.registering(Sync::class) {
+    from(rootProject.file("gifs")) {
+        include("pop-cat.qgif")
+        rename("pop-cat.qgif", "cat.qgif")
+    }
+    into(layout.buildDirectory.dir("generated/mochiAssets/mochi"))
+}
+
+tasks.named("preBuild") {
+    dependsOn(copyMochiGifs)
 }
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -51,7 +72,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.1")
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 }
 
